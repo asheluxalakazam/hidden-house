@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hidden House Surf & Adventure - El punto de encuentro de surfistas y aventureros en Montañita. Clases de surf, alquiler de tablas, parapente y vida chill frente al mar." />
+  <title>Hidden House Hostel | Modo Surf & Aventura</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap y Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos Globales -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body style="background: radial-gradient(circle at 50% 20%, #0c1a24 0%, #000 70%);">
+
+  <!-- BARRA DE SELECCIÓN DE INDEX / MODOS -->
+  <div class="index-mode-bar">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-white-50 small fw-bold"><i class="bi bi-compass me-1"></i> Elige tu Experiencia:</span>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="index.html" class="mode-badge" title="Inicio Completo">
+          <i class="bi bi-house-door"></i> Clásico / General
+        </a>
+        <a href="index-party.html" class="mode-badge" title="Fiesta & Vida Nocturna">
+          <i class="bi bi-fire"></i> Modo Fiesta & Bar
+        </a>
+        <a href="index-surf.html" class="mode-badge active" title="Surf & Aventura Chill">
+          <i class="bi bi-tsunami"></i> Modo Surf & Aventura
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span>Hidden House</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="habitaciones.html">Habitaciones</a></li>
+          <li class="nav-item"><a class="nav-link active" href="servicios.html">Surf & Actividades</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Sobre Nosotros</a></li>
+          <li class="nav-item ms-lg-3">
+            <a href="https://wa.me/593995063326?text=Hola%20Hidden%20House!%20Quiero%20info%20sobre%20clases%20de%20surf%20y%20hospedaje" target="_blank" class="btn-hidden py-2 px-3 small">
+              <i class="bi bi-tsunami"></i> Reservar Clase de Surf
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- REPRODUCTOR VIBE AMBIENTAL -->
+  <div class="vibe-player" id="vibePlayer">
+    <div class="vibe-pulse" id="vibePulse"></div>
+    <span class="small fw-semibold text-light" id="vibeLabel">Vibra del Mar</span>
+    <button class="btn btn-sm btn-outline-warning rounded-circle p-1" id="vibeToggleBtn" onclick="vibeManager.toggle()" title="Reproducir/Pausar sonido del mar">
+      <i class="bi bi-volume-up-fill"></i>
+    </button>
+  </div>
+
+  <!-- HERO SURF -->
+  <header class="py-5 text-center position-relative overflow-hidden">
+    <div class="container py-4">
+      <span class="badge px-3 py-2 rounded-pill mb-3" style="background: rgba(40, 150, 220, 0.2); color: #72c5ff; border: 1px solid #36a4eb; font-size: 1rem;">
+        🏄‍♂️ El spot ideal para surfistas en Montañita
+      </span>
+      <h1 class="mr-dafoe display-2 text-white mb-3" style="text-shadow: 0 0 25px rgba(227, 107, 78, 0.8);">
+        Surf, Olas & Naturaleza
+      </h1>
+      <p class="lead text-white-50 mx-auto" style="max-width: 700px;">
+        Aprende con instructores locales certificados, alquila tu tabla en recepción y salta en parapente sobre los acantilados de la costa ecuatoriana.
+      </p>
+      <div class="d-flex justify-content-center gap-3 mt-4">
+        <a href="#surf-packages" class="btn-hidden">
+          <i class="bi bi-tsunami"></i> Ver Paquetes de Surf
+        </a>
+        <a href="#parapente" class="btn-hidden-outline">
+          <i class="bi bi-compass"></i> Parapente en Playa Bruja
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- REPORTE DE CONDICIONES EN VIVO -->
+  <section class="container my-4">
+    <div class="interactive-widget p-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <span class="text-uppercase small fw-bold text-info">Montañita Surf Cam & Stats</span>
+          <h2 class="mr-dafoe text-white display-6 mb-2">Condiciones en La Punta</h2>
+          <p class="text-white-50 small mb-0">
+            Montañita es famosa mundialmente por su ola derecha consistente y fondos de arena ideales para aprender o perfeccionar maniobras.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-2 text-center">
+            <div class="col-4">
+              <div class="p-3 rounded-3" style="background: rgba(0,0,0,0.6);">
+                <span class="small text-white-50 d-block">Altura Olas</span>
+                <span class="h3 fw-bold text-white mb-0" id="surfWaveHeight">1.4m</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 rounded-3" style="background: rgba(0,0,0,0.6);">
+                <span class="small text-white-50 d-block">Periodo</span>
+                <span class="h3 fw-bold text-white mb-0" id="surfPeriod">14s</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 rounded-3" style="background: rgba(0,0,0,0.6);">
+                <span class="small text-white-50 d-block">Viento</span>
+                <span class="small fw-bold text-info d-block pt-1" id="surfWind">Offshore 6kts</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 rounded-3 small text-white-50 mt-3" style="background: rgba(227,107,78,0.15); border-left: 3px solid var(--primary);">
+            <i class="bi bi-info-circle-fill text-warning me-1"></i>
+            <span id="surfRecommendation">Condiciones perfectas para sesiones al amanecer y atardecer.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA DE SURF -->
+  <section class="container my-5" id="surf-packages">
+    <div class="text-center mb-5">
+      <span class="text-uppercase small fw-bold" style="color: var(--primary);">Viviendo la Ola</span>
+      <h2 class="mr-dafoe display-4">Sesiones de Surf en Hidden House</h2>
+      <p class="text-white-50 small">Nuestros huéspedes y profes rompiendo olas en Montañita.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-sm-6 col-lg-4">
+        <div class="room-card position-relative overflow-hidden rounded-4">
+          <img src="assets/surf1.jpg" class="w-100" style="height: 280px; object-fit: cover;" alt="Clases de Surf">
+          <div class="overlay">
+            <h4 class="mr-dafoe text-white">Clases para Principiantes</h4>
+            <p class="small text-white-50 mb-0">Tablas softboard, lycra y teoría de seguridad.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="room-card position-relative overflow-hidden rounded-4">
+          <img src="assets/surf6.jpg" class="w-100" style="height: 280px; object-fit: cover;" alt="Surfista en La Punta">
+          <div class="overlay">
+            <h4 class="mr-dafoe text-white">Nivel Intermedio / Coaching</h4>
+            <p class="small text-white-50 mb-0">Corrección de postura y lectura de olas.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="room-card position-relative overflow-hidden rounded-4">
+          <img src="assets/surf8.jpg" class="w-100" style="height: 280px; object-fit: cover;" alt="Alquiler de Tablas">
+          <div class="overlay">
+            <h4 class="mr-dafoe text-white">Quiver & Tablas Disponibles</h4>
+            <p class="small text-white-50 mb-0">Shortboards, fish y funboards para alquilar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="room-card position-relative overflow-hidden rounded-4">
+          <img src="assets/surf7.jpg" class="w-100" style="height: 280px; object-fit: cover;" alt="Atardecer surfero">
+          <div class="overlay">
+            <h4 class="mr-dafoe text-white">Sesiones Sunset</h4>
+            <p class="small text-white-50 mb-0">El cielo de Montañita pintado de fuego.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="room-card position-relative overflow-hidden rounded-4">
+          <img src="assets/surf10.jpg" class="w-100" style="height: 280px; object-fit: cover;" alt="Grupo de surf">
+          <div class="overlay">
+            <h4 class="mr-dafoe text-white">Comunidad Surfera</h4>
+            <p class="small text-white-50 mb-0">Comparte el lineup con otros viajeros del hostel.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="room-card position-relative overflow-hidden rounded-4">
+          <img src="assets/surf4.jpg" class="w-100" style="height: 280px; object-fit: cover;" alt="Aventura Marina">
+          <div class="overlay">
+            <h4 class="mr-dafoe text-white">Vida de Playa</h4>
+            <p class="small text-white-50 mb-0">A pasos del mar cada mañana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN AVENTURA: PARAPENTE -->
+  <section class="container my-5" id="parapente">
+    <div class="glass-card p-4 p-md-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="text-uppercase small fw-bold text-warning">Adrenalina en la Costa</span>
+          <h2 class="mr-dafoe display-5">Vuelo en Parapente</h2>
+          <p class="text-white-50">
+            Descubre Montañita y Playa Bruja desde las alturas. Vuelos biplaza con pilotos certificados de amplia trayectoria, fotos y videos HD incluidos para llevarte un recuerdo irrepetible.
+          </p>
+          <div class="d-flex gap-3 mt-4">
+            <a href="https://wa.me/593995063326?text=Hola!%20Quiero%20informacion%20del%20vuelo%20en%20parapente" target="_blank" class="btn-hidden">
+              <i class="bi bi-send-fill"></i> Consultar Vuelo por WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-2">
+            <div class="col-6">
+              <img src="assets/pararente1.jpg" class="w-100 rounded-4 shadow" style="height: 180px; object-fit: cover;" alt="Parapente 1">
+            </div>
+            <div class="col-6">
+              <img src="assets/parapente2.jpg" class="w-100 rounded-4 shadow" style="height: 180px; object-fit: cover;" alt="Parapente 2">
+            </div>
+            <div class="col-12 mt-2">
+              <img src="assets/parapente3.jpg" class="w-100 rounded-4 shadow" style="height: 200px; object-fit: cover;" alt="Parapente 3">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center">
+    <div class="container">
+      <p class="mr-dafoe fs-2 mb-1" style="color: var(--primary);">Hidden House Hostel</p>
+      <p class="small text-muted mb-0">&copy; 2025 Hidden House Montañita - Vive la Aventura.</p>
+    </div>
+  </footer>
+
+  <!-- BOTONES SOCIALES -->
+  <a href="https://wa.me/593995063326" target="_blank" class="whatsapp-button" aria-label="WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+  </a>
+  <a href="https://www.instagram.com/hidden_house_/" target="_blank" class="instagram-button" aria-label="Instagram">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384031.png" alt="Instagram">
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
